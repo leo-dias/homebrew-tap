@@ -1,14 +1,16 @@
 class HypeMac < Formula
   desc "Visual Markdown slide editor with PDF and PowerPoint export"
   homepage "https://github.com/leo-dias/hype"
-  url "https://github.com/leo-dias/hype/archive/refs/tags/v0.7.1.3.tar.gz"
-  sha256 "9ab9b6c9160ab5ff85906a7c6f0fd16b76e2f5a0b71e02fb286f9c809ddb5c2f"
+  url "https://github.com/leo-dias/hype/archive/refs/tags/v0.7.1.4.tar.gz"
+  sha256 "47ddb2a9dc6405bcbb927c88ba88379e13f68800bac8199e4214a905b9148a41"
   license "MIT"
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "ffmpeg"
   depends_on :macos
+  depends_on "msgpack"
+  depends_on "neovim"
   depends_on "qtbase"
   depends_on "qtdeclarative"
   depends_on "qtimageformats"
@@ -38,5 +40,12 @@ class HypeMac < Formula
     system bin/"hype-mac", "slides.md", "--pdf", "slides.pdf"
     assert_equal "%PDF", (testpath/"slides.pdf").binread(4)
     assert_match "paper-light", shell_output("#{bin}/hype-mac themes --json")
+    ENV["XDG_CONFIG_HOME"] = testpath/".config"
+    ENV["QT_QPA_PLATFORM"] = "offscreen"
+    ENV["QT_QUICK_BACKEND"] = "software"
+    (testpath/".config/hype/hype.ini").write("[editor]\nuseVim=true\n")
+    (testpath/".config/hype/nvim/init.lua").write("vim.fn.writefile({'ok'}, vim.env.HOME .. '/vim-started')\n")
+    system bin/"hype-mac", "slides.md", "--screenshot", "editor.png"
+    assert_equal "ok", (testpath/"vim-started").read.strip
   end
 end
