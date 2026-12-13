@@ -1,8 +1,8 @@
 class HypeMac < Formula
   desc "Visual Markdown slide editor with PDF and PowerPoint export"
   homepage "https://github.com/leo-dias/hype"
-  url "https://github.com/leo-dias/hype/archive/refs/tags/v0.7.1.4.tar.gz"
-  sha256 "47ddb2a9dc6405bcbb927c88ba88379e13f68800bac8199e4214a905b9148a41"
+  url "https://github.com/leo-dias/hype/archive/refs/tags/v0.7.1.5.tar.gz"
+  sha256 "a74b06a90fd42df0042ed06e46bc3b113e8f5dac0d62706295bd1aaa67add6c5"
   license "MIT"
 
   depends_on "cmake" => :build
